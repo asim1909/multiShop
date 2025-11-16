@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Vendor Dashboard - MultiShop{% endblock %}
+
+{% block content %}
+<h2>Vendor Dashboard</h2>
+
+<div style="background: #fff; padding: 20px; border-radius: 5px; margin-bottom: 20px;">
+    <h3>Shop Information</h3>
+    <p><strong>Shop Name:</strong> {{ vendor.shop_name }}</p>
+    <p><strong>Status:</strong> 
+        {% if vendor.is_approved %}
+            <span style="color: green;">Approved</span>
+        {% else %}
+            <span style="color: orange;">Pending Approval</span>
+        {% endif %}
+    </p>
+    <p><strong>Phone:</strong> {{ vendor.phone }}</p>
+    <p><strong>Address:</strong> {{ vendor.address }}</p>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3>My Products</h3>
+    {% if vendor.is_approved %}
+        <a href="{% url 'add_product' %}" class="btn">Add New Product</a>
+    {% endif %}
+</div>
+
+{% if vendor.is_approved %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>₹{{ product.price }}</td>
+                    <td>{{ product.stock }}</td>
+                    <td>{{ product.is_active|yesno:"Active,Inactive" }}</td>
+                    <td>
+                        <a href="{% url 'edit_product' product.pk %}" class="btn" style="padding: 5px 10px; font-size: 0.9rem;">Edit</a>
+                        <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.9rem;">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center;">No products yet. Add your first product!</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p style="background: #fff3cd; padding: 15px; border-radius: 5px;">
+        Your vendor account is pending approval. You'll be able to add products once approved by an administrator.
+    </p>
+{% endif %}
+{% endblock %}

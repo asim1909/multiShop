@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - MultiShop{% endblock %}
+
+{% block content %}
+<h2>Sign Up</h2>
+<form method="post">
+    {% csrf_token %}
+    
+    {% if form.non_field_errors %}
+        <ul class="errorlist">
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <div>
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <ul class="errorlist">
+                {% for error in form.username.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.first_name.id_for_label }}">First Name:</label>
+        {{ form.first_name }}
+        {% if form.first_name.errors %}
+            <ul class="errorlist">
+                {% for error in form.first_name.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.last_name.id_for_label }}">Last Name:</label>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}
+            <ul class="errorlist">
+                {% for error in form.last_name.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.email.id_for_label }}">Email:</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+            <ul class="errorlist">
+                {% for error in form.email.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.password1.id_for_label }}">Password:</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+            <ul class="errorlist">
+                {% for error in form.password1.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <div>
+        <label for="{{ form.password2.id_for_label }}">Confirm Password:</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+            <ul class="errorlist">
+                {% for error in form.password2.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+    <hr style="margin: 20px 0;">
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+        <label for="{{ form.is_vendor.id_for_label }}" style="display: flex; align-items: center; cursor: pointer;">
+            {{ form.is_vendor }}
+            <span style="margin-left: 10px; font-weight: bold;">Register as Vendor (Sell Products)</span>
+        </label>
+    </div>
+    
+    <div id="vendor-fields" style="display: none; background: #fff3cd; padding: 15px; border-radius: 5px; border: 1px solid #ffc107;">
+        <h4 style="margin-top: 0;">Vendor Information</h4>
+        
+        <div>
+            <label for="{{ form.shop_name.id_for_label }}">Shop Name:</label>
+            {{ form.shop_name }}
+            {% if form.shop_name.errors %}
+                <ul class="errorlist">
+                    {% for error in form.shop_name.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.phone.id_for_label }}">Phone Number:</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}
+                <ul class="errorlist">
+                    {% for error in form.phone.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="{{ form.address.id_for_label }}">Shop Address:</label>
+            {{ form.address }}
+            {% if form.address.errors %}
+                <ul class="errorlist">
+                    {% for error in form.address.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+    
+    <button type="submit" class="btn" style="margin-top: 20px;">Sign Up</button>
+</form>
+
+<p style="margin-top: 20px;">Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+
+<script>
+    // Show/hide vendor fields based on checkbox
+    const isVendorCheckbox = document.getElementById('{{ form.is_vendor.id_for_label }}');
+    const vendorFields = document.getElementById('vendor-fields');
+    
+    isVendorCheckbox.addEventListener('change', function() {
+        vendorFields.style.display = this.checked ? 'block' : 'none';
+    });
+    
+    // Check on page load in case of form errors
+    if (isVendorCheckbox.checked) {
+        vendorFields.style.display = 'block';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - MultiShop{% endblock %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+<div style="background: #fff; padding: 20px; border-radius: 5px; max-width: 600px;">
+    <h3>Order Total: ₹{{ total }}</h3>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="shipping_address">Shipping Address:</label>
+            <textarea name="shipping_address" id="shipping_address" rows="4" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Place Order</button>
+        <a href="{% url 'cart' %}" class="btn" style="background-color: #6c757d;">Back to Cart</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Product - MultiShop{% endblock %}
+
+{% block content %}
+<div style="background: #fff; padding: 20px; border-radius: 5px; max-width: 500px;">
+    <h2>Delete Product</h2>
+    <p>Are you sure you want to delete "{{ product.name }}"?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'vendor_dashboard' %}" class="btn" style="background-color: #6c757d;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

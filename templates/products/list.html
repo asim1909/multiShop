@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Products - MultiShop{% endblock %}
+
+{% block content %}
+<style>
+    .filter-section {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .category-filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+    
+    .filter-btn {
+        padding: 8px 16px;
+        border: 2px solid #667eea;
+        background: white;
+        color: #667eea;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .filter-btn:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .filter-btn.active {
+        background: #667eea;
+        color: white;
+    }
+</style>
+
+<h2>All Products</h2>
+
+<div class="filter-section">
+    <h3 style="margin-top: 0;">Filter by Category</h3>
+    <div class="category-filters">
+        <a href="{% url 'product_list' %}" class="filter-btn {% if not selected_category %}active{% endif %}">All</a>
+        <a href="{% url 'product_list' %}?category=electronics" class="filter-btn {% if selected_category == 'electronics' %}active{% endif %}">📱 Electronics</a>
+        <a href="{% url 'product_list' %}?category=fashion" class="filter-btn {% if selected_category == 'fashion' %}active{% endif %}">👕 Fashion</a>
+        <a href="{% url 'product_list' %}?category=home" class="filter-btn {% if selected_category == 'home' %}active{% endif %}">🏠 Home & Kitchen</a>
+        <a href="{% url 'product_list' %}?category=sports" class="filter-btn {% if selected_category == 'sports' %}active{% endif %}">⚽ Sports</a>
+        <a href="{% url 'product_list' %}?category=books" class="filter-btn {% if selected_category == 'books' %}active{% endif %}">📚 Books</a>
+        <a href="{% url 'product_list' %}?category=toys" class="filter-btn {% if selected_category == 'toys' %}active{% endif %}">🎮 Toys & Games</a>
+    </div>
+</div>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/250x200?text=No+Image" alt="{{ product.name }}">
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p class="price">₹{{ product.price }}</p>
+            <p><small>By: {{ product.vendor.shop_name }}</small></p>
+            <p><small>Stock: {{ product.stock }}</small></p>
+            <a href="{% url 'product_detail' product.pk %}" class="btn">View Details</a>
+        </div>
+    {% empty %}
+        <p>No products available{% if selected_category %} in this category{% endif %}.</p>
+    {% endfor %}
+</div>
+{% endblock %}

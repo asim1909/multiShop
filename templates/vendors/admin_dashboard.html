@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - MultiShop{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-bottom: 30px;">
+    <div style="background: #007bff; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+        <h3 style="margin: 0; font-size: 2rem;">{{ stats.total_vendors }}</h3>
+        <p style="margin: 5px 0 0 0;">Total Vendors</p>
+    </div>
+    <div style="background: #28a745; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+        <h3 style="margin: 0; font-size: 2rem;">{{ stats.approved_vendors }}</h3>
+        <p style="margin: 5px 0 0 0;">Approved</p>
+    </div>
+    <div style="background: #ffc107; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+        <h3 style="margin: 0; font-size: 2rem;">{{ stats.pending_vendors }}</h3>
+        <p style="margin: 5px 0 0 0;">Pending</p>
+    </div>
+    <div style="background: #17a2b8; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+        <h3 style="margin: 0; font-size: 2rem;">{{ stats.total_products }}</h3>
+        <p style="margin: 5px 0 0 0;">Products</p>
+    </div>
+    <div style="background: #6f42c1; color: white; padding: 20px; border-radius: 5px; text-align: center;">
+        <h3 style="margin: 0; font-size: 2rem;">{{ stats.total_orders }}</h3>
+        <p style="margin: 5px 0 0 0;">Orders</p>
+    </div>
+</div>
+
+<h3>All Vendors</h3>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Shop Name</th>
+            <th>Owner</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Registered</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vendor in vendors %}
+            <tr>
+                <td>{{ vendor.id }}</td>
+                <td>{{ vendor.shop_name }}</td>
+                <td>{{ vendor.user.username }}</td>
+                <td>{{ vendor.phone }}</td>
+                <td>
+                    {% if vendor.is_approved %}
+                        <span style="color: green; font-weight: bold;">✓ Approved</span>
+                    {% else %}
+                        <span style="color: orange; font-weight: bold;">⏳ Pending</span>
+                    {% endif %}
+                </td>
+                <td>{{ vendor.created_at|date:"M d, Y" }}</td>
+                <td>
+                    {% if not vendor.is_approved %}
+                        <a href="{% url 'approve_vendor' vendor.pk %}" class="btn btn-success" style="padding: 5px 10px; font-size: 0.9rem;">Approve</a>
+                    {% endif %}
+                    <a href="{% url 'delete_vendor' vendor.pk %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.9rem;" onclick="return confirm('Delete {{ vendor.shop_name }}?')">Delete</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="7" style="text-align: center;">No vendors registered yet.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3 style="margin-top: 40px;">Recent Products</h3>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Vendor</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.vendor.shop_name }}</td>
+                <td>₹{{ product.price }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ product.is_active|yesno:"Active,Inactive" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center;">No products available.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3 style="margin-top: 40px;">Recent Orders</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>₹{{ order.total_amount }}</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.created_at|date:"M d, Y" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">No orders placed yet.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
